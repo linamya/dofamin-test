@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e52c78">
+
+  <title>Мы женимся!</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- ===================================
+     ЗАСТАВКА С КОНВЕРТОМ
+=================================== -->
+
+  <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-label="Свадебное приглашение">
+
+    <button class="welcome__open" id="open-envelope" type="button" aria-label="Открыть приглашение">
+
+      <span class="welcome__scene">
+
+        <!-- Нижняя часть конверта -->
+
+        <img class="welcome__bottom" src="images/envelope-bottom.png" alt="">
+
+        <!-- Верхний раскрывающийся клапан -->
+
+        <span class="welcome__flap">
+
+          <img class="welcome__top" src="images/envelope-top.png" alt="">
+
+          <!-- Обратная сторона клапана -->
+
+          <span class="welcome__reverse"></span>
+
+        </span>
+
+        <!-- Сургучная печать -->
+
+        <img class="welcome__seal" src="images/envelope-seal.png" alt="">
+
+      </span>
+
+    </button>
+
+  </div>
+
+
+  <!-- ===================================
+     ФОНОВАЯ МУЗЫКА
+=================================== -->
+
+  <audio id="wedding-music" src="images/music/wedding.mp3" preload="metadata" loop>
+  </audio>
+
+
+  <!-- Кнопка управления музыкой -->
+
+  <button class="music-toggle" id="music-toggle" type="button" aria-label="Включить музыку" aria-pressed="false" hidden>
+
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+
+      <path d="M11 23V7L26 4V20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+        stroke-linejoin="round" />
+
+      <ellipse cx="7.5" cy="23.5" rx="4" ry="3" fill="currentColor" />
+
+      <ellipse cx="22.5" cy="20.5" rx="4" ry="3" fill="currentColor" />
+
+      <g class="music-toggle__mute">
+
+        <path d="M4 4L28 28" stroke="#fff7ec" stroke-width="5" stroke-linecap="round" />
+
+        <path d="M4 4L28 28" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+
+      </g>
+
+    </svg>
+
+  </button>
+
+  <noscript>
+    <style>
+      #welcome {
+        display: none !important;
+      }
+    </style>
+  </noscript>
+
+  <!-- КОНЕЦ ЗАСТАВКИ -->
+  <main class="wedding-site">
+
+    <section class="intro">
+
+      <div class="intro__hero">
+
+        <!-- Большое розовое сердце -->
+
+        <svg class="intro__big-heart" viewBox="0 0 927 1368" preserveAspectRatio="none" aria-hidden="true">
+
+          <path d="
+    M 462 724
+
+    C 378 618 274 585 188 626
+    C 96 670 34 758 30 864
+    C 27 970 66 1080 118 1192
+    C 162 1287 214 1368 278 1442
+
+    L 666 1442
+
+    C 736 1364 785 1280 824 1188
+    C 872 1076 907 962 894 860
+    C 882 758 822 681 736 649
+    C 650 617 548 644 462 724
+
+    Z
+" />
+        </svg>
+
+
+        <!-- Заголовок -->
+
+        <h1 class="intro__title">
+          ТИЛИ - ТИЛИ<br>
+          ТЕСТО
+        </h1>
+
+
+        <!-- Маленькое жёлтое сердечко -->
+
+        <svg class="intro__heart" viewBox="0 0 120 80" aria-hidden="true">
+
+          <path fill="currentColor" d="
+            M60 74
+            C51 66 28 43 27 24
+            C25 4 47 0 55 16
+            L60 26
+            C63 11 73 2 84 6
+            C105 14 92 41 80 56Z
+        " />
+
+          <g stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none">
+
+            <path d="
+                M8 25 L20 30
+                M7 45 L18 42
+                M19 58 L26 51
+
+                M101 30 L112 25
+                M102 42 L114 45
+                M94 52 L101 60
+            " />
+
+          </g>
+
+        </svg>
+
+
+        <!-- Оригинальная фотография детей -->
+
+        <img class="intro__photo" src="images/couple.png" alt="Жених и невеста в детстве">
+
+
+        <!-- Белые надписи по дуге -->
+
+        <svg class="intro__labels" viewBox="0 0 927 1368" role="img" aria-label="Жених и невеста">
+          <defs>
+
+            <path id="groom-curve" d="M178 762 Q294 660 405 695" />
+
+            <path id="bride-curve" d="M510 735 Q620 680 755 780" />
+
+          </defs>
+
+
+          <text class="intro__label">
+
+            <textPath href="#groom-curve" startOffset="50%" text-anchor="middle">
+
+              жених
+
+            </textPath>
+
+          </text>
+
+
+          <text class="intro__label">
+
+            <textPath href="#bride-curve" startOffset="50%" text-anchor="middle">
+
+              невеста
+
+            </textPath>
+
+          </text>
+
+        </svg>
+
+
+        <!-- Цветы слева -->
+
+        <img class="intro__flowers intro__flowers--left" src="images/flowers-left.png" alt="">
+
+
+        <!-- Цветы справа -->
+
+        <img class="intro__flowers intro__flowers--right" src="images/flowers-right.png" alt="">
+
+      </div>
+      <!-- Бегущая строка -->
+
+      <div class="intro__ticker" aria-label="Мы женимся!">
+
+        <div class="intro__ticker-track" aria-hidden="true">
+
+          <div class="intro__ticker-group">
+            <span class="intro__ticker-item">мы женимся! <svg class="intro__ticker-heart" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path fill="currentColor"
+                  d="M12 21C10.6 19.7 2 13.7 2 7.7C2 2.1 9 1 12 6C15 1 22 2.1 22 7.7C22 13.7 13.4 19.7 12 21Z" />
+              </svg></span>
+            <span class="intro__ticker-item">мы женимся! <svg class="intro__ticker-heart" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path fill="currentColor"
+                  d="M12 21C10.6 19.7 2 13.7 2 7.7C2 2.1 9 1 12 6C15 1 22 2.1 22 7.7C22 13.7 13.4 19.7 12 21Z" />
+              </svg></span>
+            <span class="intro__ticker-item">мы женимся! <svg class="intro__ticker-heart" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path fill="currentColor"
+                  d="M12 21C10.6 19.7 2 13.7 2 7.7C2 2.1 9 1 12 6C15 1 22 2.1 22 7.7C22 13.7 13.4 19.7 12 21Z" />
+              </svg></span>
+            <span class="intro__ticker-item">мы женимся! <svg class="intro__ticker-heart" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path fill="currentColor"
+                  d="M12 21C10.6 19.7 2 13.7 2 7.7C2 2.1 9 1 12 6C15 1 22 2.1 22 7.7C22 13.7 13.4 19.7 12 21Z" />
+              </svg></span>
+            <span class="intro__ticker-item">мы женимся! <svg class="intro__ticker-heart" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path fill="currentColor"
+                  d="M12 21C10.6 19.7 2 13.7 2 7.7C2 2.1 9 1 12 6C15 1 22 2.1 22 7.7C22 13.7 13.4 19.7 12 21Z" />
+              </svg></span>
+            <span class="intro__ticker-item">мы женимся! <svg class="intro__ticker-heart" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path fill="currentColor"
+                  d="M12 21C10.6 19.7 2 13.7 2 7.7C2 2.1 9 1 12 6C15 1 22 2.1 22 7.7C22 13.7 13.4 19.7 12 21Z" />
+              </svg></span>
+            <span class="intro__ticker-item">мы женимся! <svg class="intro__ticker-heart" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path fill="currentColor"
+                  d="M12 21C10.6 19.7 2 13.7 2 7.7C2 2.1 9 1 12 6C15 1 22 2.1 22 7.7C22 13.7 13.4 19.7 12 21Z" />
+              </svg></span>
+            <span class="intro__ticker-item">мы женимся! <svg class="intro__ticker-heart" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path fill="currentColor"
+                  d="M12 21C10.6 19.7 2 13.7 2 7.7C2 2.1 9 1 12 6C15 1 22 2.1 22 7.7C22 13.7 13.4 19.7 12 21Z" />
+              </svg></span>
+          </div>
+
+          <div class="intro__ticker-group">
+            <span class="intro__ticker-item">мы женимся! <svg class="intro__ticker-heart" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path fill="currentColor"
+                  d="M12 21C10.6 19.7 2 13.7 2 7.7C2 2.1 9 1 12 6C15 1 22 2.1 22 7.7C22 13.7 13.4 19.7 12 21Z" />
+              </svg></span>
+            <span class="intro__ticker-item">мы женимся! <svg class="intro__ticker-heart" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path fill="currentColor"
+                  d="M12 21C10.6 19.7 2 13.7 2 7.7C2 2.1 9 1 12 6C15 1 22 2.1 22 7.7C22 13.7 13.4 19.7 12 21Z" />
+              </svg></span>
+            <span class="intro__ticker-item">мы женимся! <svg class="intro__ticker-heart" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path fill="currentColor"
+                  d="M12 21C10.6 19.7 2 13.7 2 7.7C2 2.1 9 1 12 6C15 1 22 2.1 22 7.7C22 13.7 13.4 19.7 12 21Z" />
+              </svg></span>
+            <span class="intro__ticker-item">мы женимся! <svg class="intro__ticker-heart" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path fill="currentColor"
+                  d="M12 21C10.6 19.7 2 13.7 2 7.7C2 2.1 9 1 12 6C15 1 22 2.1 22 7.7C22 13.7 13.4 19.7 12 21Z" />
+              </svg></span>
+            <span class="intro__ticker-item">мы женимся! <svg class="intro__ticker-heart" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path fill="currentColor"
+                  d="M12 21C10.6 19.7 2 13.7 2 7.7C2 2.1 9 1 12 6C15 1 22 2.1 22 7.7C22 13.7 13.4 19.7 12 21Z" />
+              </svg></span>
+            <span class="intro__ticker-item">мы женимся! <svg class="intro__ticker-heart" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path fill="currentColor"
+                  d="M12 21C10.6 19.7 2 13.7 2 7.7C2 2.1 9 1 12 6C15 1 22 2.1 22 7.7C22 13.7 13.4 19.7 12 21Z" />
+              </svg></span>
+            <span class="intro__ticker-item">мы женимся! <svg class="intro__ticker-heart" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path fill="currentColor"
+                  d="M12 21C10.6 19.7 2 13.7 2 7.7C2 2.1 9 1 12 6C15 1 22 2.1 22 7.7C22 13.7 13.4 19.7 12 21Z" />
+              </svg></span>
+            <span class="intro__ticker-item">мы женимся! <svg class="intro__ticker-heart" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path fill="currentColor"
+                  d="M12 21C10.6 19.7 2 13.7 2 7.7C2 2.1 9 1 12 6C15 1 22 2.1 22 7.7C22 13.7 13.4 19.7 12 21Z" />
+              </svg></span>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Анимация колец -->
+
+      <div class="intro__rings" aria-hidden="true">
+
+        <svg class="intro__rings-svg" viewBox="0 0 927 187">
+
+          <defs>
+
+            <!-- Форма золотого кольца -->
+
+            <g id="wedding-ring-shape" fill="none">
+
+              <ellipse cx="0" cy="6" rx="67" ry="29" stroke="#dfa03b" stroke-width="18" />
+
+              <ellipse cx="0" cy="0" rx="67" ry="29" stroke="#ffcc62" stroke-width="17" />
+
+              <path d="M-61 -10 A67 29 0 0 1 49 -20" stroke="#ffe39a" stroke-width="3.5" stroke-linecap="round" />
+
+              <path d="M-51 22 A67 29 0 0 0 53 21" stroke="#f0b34c" stroke-width="3" stroke-linecap="round" />
+
+            </g>
+
+            <clipPath id="ring-overlap">
+
+              <rect x="459" y="118" width="52" height="35" rx="5" />
+
+            </clipPath>
+
+          </defs>
+
+
+          <!-- Правое кольцо -->
+
+          <g class="intro__ring intro__ring--right">
+
+            <use href="#wedding-ring-shape" transform="translate(498 112) rotate(18)" />
+
+          </g>
+
+
+          <!-- Левое кольцо -->
+
+          <g class="intro__ring intro__ring--left">
+
+            <use href="#wedding-ring-shape" transform="translate(414 99) rotate(-30)" />
+
+          </g>
+
+
+          <!-- Эффект переплетения колец -->
+
+          <g class="intro__ring-overlap" clip-path="url(#ring-overlap)">
+
+            <use href="#wedding-ring-shape" transform="translate(498 112) rotate(18)" />
+
+          </g>
+
+
+          <!-- Золотые искры -->
+
+          <g class="intro__sparks" fill="#f8b923">
+
+            <path class="intro__spark" style="--delay:0ms" d="M458 26 Q461 40 475 43
+                          Q461 46 458 60
+                            Q455 46 441 43
+                            Q455 40 458 26Z" />
+
+            <path class="intro__spark" style="--delay:80ms" d="M347 44 Q350 54 360 57
+                            Q350 60 347 70
+                            Q344 60 334 57
+                            Q344 54 347 44Z" />
+
+            <path class="intro__spark" style="--delay:120ms" d="M577 64 Q580 75 591 78
+                            Q580 81 577 92
+                            Q574 81 563 78
+                            Q574 75 577 64Z" />
+
+            <circle class="intro__spark" style="--delay:100ms" cx="399" cy="37" r="3.5" />
+
+            <circle class="intro__spark" style="--delay:180ms" cx="534" cy="52" r="4" />
+
+            <circle class="intro__spark" style="--delay:160ms" cx="605" cy="104" r="3.5" />
+
+          </g>
+
+        </svg>
+
+      </div>
+
+    </section>
+
+    <!-- КОНЕЦ БЛОКА 1 -->
+
+    <!-- ===================================
+     БЛОК 2. ПРИГЛАШЕНИЕ И КАЛЕНДАРЬ
+=================================== -->
+
+    <section class="invite">
+
+      <!-- Первый заголовок -->
+
+      <h2 class="invite__title">
+        МЫ ПРИГОТОВИЛИ<br>
+        ДЛЯ ВАС КОЕ-ЧТО
+      </h2>
+
+
+      <!-- Второй заголовок -->
+
+      <p class="invite__subtitle">
+        ОСОБЕННОЕ!
+      </p>
+
+
+      <!-- Основной текст -->
+
+      <p class="invite__text">
+        Совсем скоро у нашей семьи<br>
+        будет первый день рождения, и<br>
+        нам очень хочется разделить<br>
+        это счастье с вами!
+      </p>
+
+
+      <!-- Жёлтое сердечко -->
+
+      <svg class="invite__heart" viewBox="0 0 120 80" aria-hidden="true">
+
+        <g class="invite__heart-beat">
+
+          <path fill="currentColor" d="M60 74
+                     C51 66 28 43 27 24
+                     C25 4 47 0 55 16
+                     L60 26
+                     C63 11 73 2 84 6
+                     C105 14 92 41 80 56Z" />
+
+          <g stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none">
+
+            <path d="
+                    M8 25 L20 30
+                    M7 45 L18 42
+                    M19 58 L26 51
+                    M101 30 L112 25
+                    M102 42 L114 45
+                    M94 52 L101 60
+                " />
+
+          </g>
+
+        </g>
+
+      </svg>
+
+      <!-- Цветы справа -->
+
+      <img class="invite__flower invite__flower--right" src="images/flowers-right-2.png" alt="">
+
+      <!-- Цветы слева -->
+
+      <img class="invite__flower invite__flower--left" src="images/flowers-left-2.png" alt="">
+
+
+      <!-- Название месяца -->
+
+      <h2 class="invite__month">
+        МАЙ
+      </h2>
+
+
+      <!-- Календарь -->
+
+      <div class="invite__calendar" data-reveal>
+
+        <table aria-label="Май 2027 года">
+
+          <thead>
+
+            <tr>
+              <th scope="col">пн</th>
+              <th scope="col">вт</th>
+              <th scope="col">ср</th>
+              <th scope="col">чт</th>
+              <th scope="col">пт</th>
+              <th scope="col">сб</th>
+              <th scope="col">вс</th>
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>1</td>
+              <td>2</td>
+            </tr>
+
+            <tr>
+              <td>3</td>
+              <td>4</td>
+              <td>5</td>
+              <td>6</td>
+              <td>7</td>
+              <td>8</td>
+              <td>9</td>
+            </tr>
+
+            <tr>
+              <td>10</td>
+              <td>11</td>
+              <td>12</td>
+              <td>13</td>
+              <td>14</td>
+              <td>15</td>
+              <td>16</td>
+            </tr>
+
+            <tr>
+              <td>17</td>
+              <td>18</td>
+              <td>19</td>
+              <td>20</td>
+              <td>21</td>
+              <td>22</td>
+              <td>23</td>
+            </tr>
+
+            <tr>
+
+              <td>24</td>
+
+              <!-- ДАТА СВАДЬБЫ -->
+
+              <td class="invite__special-day">
+
+                <div class="date-mark" aria-label="25 мая — день свадьбы">
+
+                  <svg class="date-mark__heart" viewBox="0 0 100 100" aria-hidden="true">
+
+                    <path d="
+                                    M50 96
+                                    C38 87 3 58 3 30
+                                    C3 4 32 -3 50 20
+                                    C68 -3 97 4 97 30
+                                    C97 58 62 87 50 96Z
+                                " />
+
+                  </svg>
+
+                  <span class="date-mark__number">
+                    25
+                  </span>
+
+                  <!-- Маленькие искры -->
+
+                  <span class="date-mark__spark spark-one" aria-hidden="true">✦</span>
+
+                  <span class="date-mark__spark spark-two" aria-hidden="true">✦</span>
+
+                  <span class="date-mark__spark spark-three" aria-hidden="true">✦</span>
+
+                  <span class="date-mark__spark spark-four" aria-hidden="true">✦</span>
+
+                </div>
+
+              </td>
+
+              <td>26</td>
+              <td>27</td>
+              <td>28</td>
+              <td>29</td>
+              <td>30</td>
+
+            </tr>
+
+            <tr>
+              <td>31</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+    <!-- КОНЕЦ БЛОКА 2 -->
+
+    <!-- ===================================
+     БЛОК 3. СВАДЕБНЫЕ БИЛЕТИКИ
+=================================== -->
+
+    <section class="timing">
+
+      <h2 class="timing__title">
+        ТАЙМИНГ
+      </h2>
+
+      <!-- Маленькое сердце под заголовком -->
+
+      <svg class="timing__heading-heart" viewBox="0 0 100 70" aria-hidden="true">
+
+        <path fill="#f8c230" d="M50 65
+                 C30 50 15 30 23 16
+                 C30 3 44 8 50 20
+                 C56 8 70 3 77 16
+                 C85 30 70 50 50 65Z" />
+
+        <path d="M10 20L3 16 M10 34L2 37
+                 M90 20L97 16 M90 34L98 37" stroke="#f8c230" stroke-width="4" stroke-linecap="round" fill="none" />
+
+      </svg>
+
+
+      <!-- Общие формы для билетиков и иллюстраций -->
+
+      <svg class="timing__definitions" width="0" height="0" aria-hidden="true">
+
+        <defs>
+
+          <!-- Волнистая форма билета -->
+
+          <path id="ticket-shape" d="
+                    M0 20
+                    Q0 0 20 0
+                    Q30 0 39 6
+                    Q48 13 58 6
+                    Q68 -2 78 6
+                    Q88 13 98 6
+                    Q108 -2 118 6
+                    Q128 13 138 6
+                    Q148 -2 158 6
+                    Q168 13 178 6
+                    Q188 -2 198 6
+                    Q208 13 218 6
+                    Q228 -2 238 6
+                    Q248 13 258 6
+                    Q280 -5 280 20
+
+                    V57
+                    A13 13 0 0 0 280 83
+                    V120
+
+                    Q280 140 260 140
+                    Q250 140 240 134
+                    Q230 127 220 134
+                    Q210 142 200 134
+                    Q190 127 180 134
+                    Q170 142 160 134
+                    Q150 127 140 134
+                    Q130 142 120 134
+                    Q110 127 100 134
+                    Q90 142 80 134
+                    Q70 127 60 134
+                    Q50 142 40 134
+                    Q30 127 20 134
+                    Q0 145 0 120
+
+                    V83
+                    A13 13 0 0 0 0 57
+                    Z
+                  " />
+
+
+          <!-- Форма сердца -->
+
+          <path id="ticket-heart-shape" d="M0 25
+                     C-10 16 -35 -4 -32 -20
+                     C-30 -36 -10 -38 0 -19
+                     C10 -38 30 -36 32 -20
+                     C35 -4 10 16 0 25Z" />
+
+
+          <!-- Золотое кольцо -->
+
+          <g id="ticket-ring-shape" fill="none">
+
+            <ellipse cy="3" rx="21" ry="11" stroke="#dfa03b" stroke-width="7" />
+
+            <ellipse cy="0" rx="21" ry="11" stroke="#f8c230" stroke-width="7" />
+
+            <path d="M-17 -5 Q0 -17 16 -6" stroke="#ffe5a1" stroke-width="2" stroke-linecap="round" />
+
+          </g>
+
+
+          <!-- Бокал -->
+
+          <g id="ticket-glass-shape" stroke="#e52c78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+
+            <path d="M-11 -26
+                         H11
+                         L9 -5
+                         Q0 9 -9 -5Z" fill="#fff7ec" />
+
+            <path d="M-9 -12
+                         Q0 -15 9 -12
+                         L7 -5
+                         Q0 5 -7 -5Z" fill="#f8c230" stroke="none" />
+
+            <path d="M0 2 V23 M-9 23 H9" fill="none" />
+
+          </g>
+
+        </defs>
+
+      </svg>
+
+
+      <!-- Маршрут свадебного дня -->
+
+      <div class="timing__route">
+
+        <!-- Вертикальная дорожка -->
+
+        <div class="timing__rail" aria-hidden="true">
+
+          <div class="timing__rail-progress"></div>
+
+        </div>
+
+
+        <!-- Движущееся сердечко -->
+
+        <div class="timing__traveler" aria-hidden="true">
+
+          <svg viewBox="-45 -45 90 85">
+
+            <g class="timing__traveler-beat">
+
+              <use href="#ticket-heart-shape" fill="#f8c230" />
+
+              <path d="
+                        M-36 -20L-43 -24
+                        M-36 -5L-44 -3
+                        M36 -20L43 -24
+                        M36 -5L44 -3
+                    " stroke="#f8c230" stroke-width="3.5" stroke-linecap="round" fill="none" />
+
+            </g>
+
+          </svg>
+
+        </div>
+
+
+        <!-- ===================================
+             БИЛЕТ 01 — СБОР ГОСТЕЙ
+        =================================== -->
+
+        <div class="timing__row timing__row--guests">
+
+          <span class="timing__dot" aria-hidden="true"></span>
+
+          <div class="timing__ticket-entry" data-reveal>
+
+            <article class="timing__ticket timing__ticket--pink">
+
+              <!-- Фон билета -->
+
+              <svg class="timing__ticket-bg" viewBox="-3 -3 286 146" preserveAspectRatio="none" aria-hidden="true">
+
+                <use href="#ticket-shape" />
+
+              </svg>
+
+
+              <!-- Левая часть билета -->
+
+              <div class="timing__stub">
+
+                <span class="timing__number">
+                  01
+                </span>
+
+                <svg class="timing__icon" viewBox="0 0 100 100" aria-hidden="true">
+
+                  <g transform="translate(46 58)">
+
+                    <g class="timing__guest-heart">
+
+                      <use href="#ticket-heart-shape" transform="scale(.85)" fill="#f8c230" />
+
+                    </g>
+
+                  </g>
+
+                  <g transform="translate(77 28)">
+
+                    <g class="timing__small-heart">
+
+                      <use href="#ticket-heart-shape" transform="rotate(20) scale(.25)" fill="#e52c78" />
+
+                    </g>
+
+                  </g>
+
+                </svg>
+
+              </div>
+
+
+              <!-- Текст билета -->
+
+              <div class="timing__ticket-content">
+
+                <span class="timing__caption">
+                  WEDDING DAY
+                </span>
+
+                <time class="timing__time" datetime="15:00">
+                  15:00
+                </time>
+
+                <span class="timing__name">
+                  СБОР ГОСТЕЙ
+                </span>
+
+              </div>
+
+            </article>
+
+          </div>
+
+        </div>
+
+
+        <!-- ===================================
+             БИЛЕТ 02 — ЦЕРЕМОНИЯ
+        =================================== -->
+
+        <div class="timing__row timing__row--ceremony">
+
+          <span class="timing__dot" aria-hidden="true"></span>
+
+          <div class="timing__ticket-entry" data-reveal>
+
+            <article class="timing__ticket timing__ticket--peach">
+
+              <svg class="timing__ticket-bg" viewBox="-3 -3 286 146" preserveAspectRatio="none" aria-hidden="true">
+
+                <use href="#ticket-shape" />
+
+              </svg>
+
+
+              <div class="timing__stub">
+
+                <span class="timing__number">
+                  02
+                </span>
+
+                <svg class="timing__icon" viewBox="0 0 100 100" aria-hidden="true">
+
+                  <!-- Правое кольцо -->
+
+                  <g transform="translate(59 56)">
+
+                    <g class="timing__ring-right">
+
+                      <use href="#ticket-ring-shape" transform="rotate(25)" />
+
+                    </g>
+
+                  </g>
+
+                  <!-- Левое кольцо -->
+
+                  <g transform="translate(39 47)">
+
+                    <g class="timing__ring-left">
+
+                      <use href="#ticket-ring-shape" transform="rotate(-30)" />
+
+                    </g>
+
+                  </g>
+
+                </svg>
+
+              </div>
+
+
+              <div class="timing__ticket-content">
+
+                <span class="timing__caption">
+                  WEDDING DAY
+                </span>
+
+                <time class="timing__time" datetime="16:00">
+                  16:00
+                </time>
+
+                <span class="timing__name">
+                  ЦЕРЕМОНИЯ
+                </span>
+
+              </div>
+
+            </article>
+
+          </div>
+
+        </div>
+
+
+        <!-- ===================================
+             БИЛЕТ 03 — БАНКЕТ
+        =================================== -->
+
+        <div class="timing__row timing__row--banquet">
+
+          <span class="timing__dot" aria-hidden="true"></span>
+
+          <div class="timing__ticket-entry" data-reveal>
+
+            <article class="timing__ticket timing__ticket--yellow">
+
+              <svg class="timing__ticket-bg" viewBox="-3 -3 286 146" preserveAspectRatio="none" aria-hidden="true">
+
+                <use href="#ticket-shape" />
+
+              </svg>
+
+
+              <div class="timing__stub">
+
+                <span class="timing__number">
+                  03
+                </span>
+
+                <svg class="timing__icon" viewBox="0 0 100 100" aria-hidden="true">
+
+                  <!-- Левый бокал -->
+
+                  <g transform="translate(33 56)">
+
+                    <g class="timing__glass-left">
+
+                      <use href="#ticket-glass-shape" transform="scale(1.15)" />
+
+                    </g>
+
+                  </g>
+
+
+                  <!-- Правый бокал -->
+
+                  <g transform="translate(67 56)">
+
+                    <g class="timing__glass-right">
+
+                      <use href="#ticket-glass-shape" transform="scale(1.15)" />
+
+                    </g>
+
+                  </g>
+
+                </svg>
+
+              </div>
+
+
+              <div class="timing__ticket-content">
+
+                <span class="timing__caption">
+                  WEDDING DAY
+                </span>
+
+                <time class="timing__time" datetime="17:00">
+                  17:00
+                </time>
+
+                <span class="timing__name">
+                  УЖИН
+                </span>
+
+              </div>
+
+            </article>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Три маленьких сердца внизу блока -->
+
+      <svg class="timing__ending" viewBox="0 0 120 65" aria-hidden="true">
+
+        <use href="#ticket-heart-shape" transform="translate(25 36) rotate(-20) scale(.32)" fill="#e52c78" />
+
+        <use href="#ticket-heart-shape" transform="translate(60 30) scale(.45)" fill="#f8c230" />
+
+        <use href="#ticket-heart-shape" transform="translate(95 36) rotate(20) scale(.3)" fill="#ff7938" />
+
+      </svg>
+
+    </section>
+
+    <!-- КОНЕЦ БЛОКА 3 -->
+
+    <!-- ===================================
+     БЛОК 4. ЛОКАЦИЯ
+=================================== -->
+
+    <section class="location">
+
+      <!-- Общие формы -->
+
+      <svg class="location__defs" width="0" height="0" aria-hidden="true">
+
+        <defs>
+
+          <!-- Прозрачный большой цветок -->
+
+          <g id="location-bg-flower-shape">
+
+            <ellipse cx="50" cy="18" rx="20" ry="30" transform="rotate(0 50 50)" />
+
+            <ellipse cx="82" cy="38" rx="20" ry="30" transform="rotate(72 50 50)" />
+
+            <ellipse cx="70" cy="76" rx="20" ry="30" transform="rotate(144 50 50)" />
+
+            <ellipse cx="30" cy="76" rx="20" ry="30" transform="rotate(216 50 50)" />
+
+            <ellipse cx="18" cy="38" rx="20" ry="30" transform="rotate(288 50 50)" />
+
+          </g>
+
+          <!-- Маленький цветок снизу -->
+
+          <g id="location-hanging-flower">
+
+            <ellipse cx="50" cy="28" rx="15" ry="24" transform="rotate(0 50 50)" fill="#f9b8c6" />
+
+            <ellipse cx="74" cy="42" rx="15" ry="24" transform="rotate(72 50 50)" fill="#f6b1c0" />
+
+            <ellipse cx="64" cy="70" rx="15" ry="24" transform="rotate(144 50 50)" fill="#f5aab9" />
+
+            <ellipse cx="36" cy="70" rx="15" ry="24" transform="rotate(216 50 50)" fill="#f7b7c4" />
+
+            <ellipse cx="26" cy="42" rx="15" ry="24" transform="rotate(288 50 50)" fill="#f8bcc8" />
+
+            <circle cx="50" cy="50" r="9" fill="#f7b21c" />
+
+            <circle cx="50" cy="50" r="4.2" fill="#ffe08c" />
+
+          </g>
+
+        </defs>
+
+      </svg>
+
+      <!-- Голубая волнистая подложка -->
+
+      <div class="location__panel">
+
+        <!-- Волна сверху -->
+
+        <svg class="location__wave location__wave--top" viewBox="0 0 927 110" preserveAspectRatio="none"
+          aria-hidden="true">
+
+          <path d="
+                M0 0
+                H927
+                V52
+                C858 24 790 24 715 52
+                C640 80 568 80 495 52
+                C420 24 345 24 270 52
+                C190 82 100 82 0 52
+                Z
+            " />
+
+        </svg>
+
+        <!-- Волна снизу -->
+
+        <svg class="location__wave location__wave--bottom" viewBox="0 0 927 110" preserveAspectRatio="none"
+          aria-hidden="true">
+
+          <path d="
+                M0 58
+                C75 30 145 30 225 58
+                C305 86 380 86 463 58
+                C545 30 620 30 700 58
+                C780 86 850 86 927 58
+                V110
+                H0
+                Z
+            " />
+
+        </svg>
+
+        <!-- Большой прозрачный цветок -->
+        <img class="location__bg-flower" src="images/location-flower-bg.png" alt="">
+
+        <use href="#location-bg-flower-shape" fill="#fed929" />
+
+        <circle cx="50" cy="50" r="12" fill="#ffddec" />
+
+        <g fill="none" stroke="#ffddec" stroke-width="2.7" stroke-linecap="round">
+
+          <path d="M50 50 L50 35" />
+          <path d="M50 50 L63 42" />
+          <path d="M50 50 L64 58" />
+          <path d="M50 50 L50 65" />
+          <path d="M50 50 L36 58" />
+          <path d="M50 50 L37 42" />
+
+        </g>
+
+        <circle cx="50" cy="35" r="2.2" fill="#ffddec" />
+        <circle cx="63" cy="42" r="2.2" fill="#ffddec" />
+        <circle cx="64" cy="58" r="2.2" fill="#ffddec" />
+        <circle cx="50" cy="65" r="2.2" fill="#ffddec" />
+        <circle cx="36" cy="58" r="2.2" fill="#ffddec" />
+        <circle cx="37" cy="42" r="2.2" fill="#ffddec" />
+
+        </svg>
+
+        <div class="location__content">
+
+          <h2 class="location__title">
+            ЛОКАЦИЯ
+          </h2>
+
+          <p class="location__text">
+            Villa Forest<br>
+            <span>(ул. Свердловская, 303)</span>
+          </p>
+
+          <a class="location__button" href="https://yandex.com/maps/org/villa_forrest/1151978537/" target="_blank"
+            rel="noopener" data-reveal>
+            ПОСМОТРЕТЬ НА КАРТЕ
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- Цветочки на верёвочке -->
+
+      <!-- Цветочки на ленточках с бантиками -->
+
+      <div class="location__garland" aria-hidden="true">
+
+        <div class="location__hanger location__hanger--pink">
+          <div class="location__bow"></div>
+
+          <svg class="location__ribbon" viewBox="0 0 40 120" preserveAspectRatio="none">
+            <path d="M20 0 C6 18 34 34 20 52 S34 86 20 108" />
+          </svg>
+
+          <img class="location__flower" src="images/location-flower-hanging.png" alt="">
+        </div>
+
+        <div class="location__hanger location__hanger--orange">
+          <div class="location__bow"></div>
+
+          <svg class="location__ribbon" viewBox="0 0 40 95" preserveAspectRatio="none">
+            <path d="M20 0 C32 14 8 28 20 44 S10 66 20 84" />
+          </svg>
+
+          <img class="location__flower" src="images/location-flower-hanging.png" alt="">
+        </div>
+
+        <div class="location__hanger location__hanger--pink">
+          <div class="location__bow"></div>
+
+          <svg class="location__ribbon" viewBox="0 0 40 132" preserveAspectRatio="none">
+            <path d="M20 0 C7 20 33 38 20 58 S34 92 20 118" />
+          </svg>
+
+          <img class="location__flower" src="images/location-flower-hanging.png" alt="">
+        </div>
+
+        <div class="location__hanger location__hanger--orange">
+          <div class="location__bow"></div>
+
+          <svg class="location__ribbon" viewBox="0 0 40 98" preserveAspectRatio="none">
+            <path d="M20 0 C31 15 10 30 20 46 S11 69 20 87" />
+          </svg>
+
+          <img class="location__flower" src="images/location-flower-hanging.png" alt="">
+        </div>
+
+        <div class="location__hanger location__hanger--pink">
+          <div class="location__bow"></div>
+
+          <svg class="location__ribbon" viewBox="0 0 40 120" preserveAspectRatio="none">
+            <path d="M20 0 C6 18 34 34 20 52 S34 86 20 108" />
+          </svg>
+
+          <img class="location__flower" src="images/location-flower-hanging.png" alt="">
+        </div>
+
+      </div>
+
+      </div>
+
+    </section>
+
+    <!-- КОНЕЦ БЛОКА 4 -->
+
+    <!-- ===================================
+     БЛОК 5. ДРЕСС-КОД
+=================================== -->
+
+    <section class="dress" aria-labelledby="dress-title">
+
+      <h2 class="dress__title" id="dress-title">
+        ДРЕСС-КОД
+      </h2>
+
+
+      <!-- Палитра шёлковых сердечек -->
+
+      <div class="dress__palette" data-reveal>
+
+        <!-- Первый ряд -->
+
+        <div class="dress__heart-row">
+
+          <img class="dress__heart" src="images/heart-01.png" style="--i: 0;" alt="Малиновый">
+
+          <img class="dress__heart" src="images/heart-02.png" style="--i: 1;" alt="Розовый">
+
+          <img class="dress__heart" src="images/heart-03.png" style="--i: 2;" alt="Сиреневый">
+
+          <img class="dress__heart" src="images/heart-04.png" style="--i: 3;" alt="Оранжевый">
+
+          <img class="dress__heart" src="images/heart-05.png" style="--i: 4;" alt="Красный">
+
+        </div>
+
+
+        <!-- Второй ряд -->
+
+        <div class="dress__heart-row">
+
+          <img class="dress__heart" src="images/heart-06.png" style="--i: 5;" alt="Жёлтый">
+
+          <img class="dress__heart" src="images/heart-07.png" style="--i: 6;" alt="Салатовый">
+
+          <img class="dress__heart" src="images/heart-08.png" style="--i: 7;" alt="Голубой">
+
+          <img class="dress__heart" src="images/heart-09.png" style="--i: 8;" alt="Светло-жёлтый">
+
+          <img class="dress__heart" src="images/heart-10.png" style="--i: 9;" alt="Фиолетовый">
+
+        </div>
+
+      </div>
+      <!-- ===================================
+         КАРУСЕЛЬ ФОТОГРАФИЙ
+    =================================== -->
+      <!-- ===================================
+     КАРУСЕЛЬ ДРЕСС-КОДА
+=================================== -->
+
+      <div class="dress-gallery" data-reveal>
+
+        <div class="dress-gallery__stage">
+
+          <div class="dress-gallery__viewport" tabindex="0" role="region" aria-label="Примеры нарядов">
+
+            <div class="dress-gallery__track">
+
+              <div class="dress-gallery__slide">
+                <img src="images/dress-01.jpg" alt="Пример наряда 1">
+              </div>
+
+              <div class="dress-gallery__slide">
+                <img src="images/dress-02.jpg" alt="Пример наряда 2">
+              </div>
+
+              <div class="dress-gallery__slide">
+                <img src="images/dress-03.jpg" alt="Пример наряда 3">
+              </div>
+
+              <div class="dress-gallery__slide">
+                <img src="images/dress-04.jpg" alt="Пример наряда 4">
+              </div>
+
+              <div class="dress-gallery__slide">
+                <img src="images/dress-05.jpg" alt="Пример наряда 5">
+              </div>
+
+              <div class="dress-gallery__slide">
+                <img src="images/dress-06.jpg" alt="Пример наряда 6">
+              </div>
+
+              <div class="dress-gallery__slide">
+                <img src="images/dress-07.jpg" alt="Пример наряда 7">
+              </div>
+
+              <div class="dress-gallery__slide">
+                <img src="images/dress-08.jpg" alt="Пример наряда 8">
+              </div>
+
+              <div class="dress-gallery__slide">
+                <img src="images/dress-09.jpg" alt="Пример наряда 9">
+              </div>
+
+              <div class="dress-gallery__slide">
+                <img src="images/dress-10.jpg" alt="Пример наряда 10">
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- Стрелочка слева -->
+
+          <button class="dress-gallery__arrow dress-gallery__prev" type="button" aria-label="Предыдущее фото">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 4 L7 12 L15 20" />
+            </svg>
+
+          </button>
+
+
+          <!-- Стрелочка справа -->
+
+          <button class="dress-gallery__arrow dress-gallery__next" type="button" aria-label="Следующее фото">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 4 L17 12 L9 20" />
+            </svg>
+
+          </button>
+
+        </div>
+
+
+        <!-- Три точки под фотографиями -->
+
+        <div class="dress-gallery__dots" aria-hidden="true">
+
+          <span class="dress-gallery__dot is-active"></span>
+
+          <span class="dress-gallery__dot"></span>
+
+          <span class="dress-gallery__dot"></span>
+
+        </div>
+
+        <!-- Доступная кнопка паузы для клавиатуры -->
+
+        <button class="dress-gallery__pause" type="button">
+          Остановить автопрокрутку
+        </button>
+
+      </div>
+
+      <!-- КОНЕЦ КАРУСЕЛИ -->
+
+    </section>
+
+    <!-- КОНЕЦ БЛОКА 5 -->
+    <!-- ===================================
+     БЛОК 6. ДЕТАЛИ
+=================================== -->
+
+    <section class="details">
+
+      <h2 class="details__title">
+        ДЕТАЛИ
+      </h2>
+
+      <div class="details__intro">
+        <p class="details__text">
+          Ваши пожелания в конвертах
+          будут лучшим подарком,
+          которые помогут исполнить
+          наши мечты.
+        </p>
+      </div>
+
+      <div class="details__panel">
+
+        <!-- Волна сверху -->
+        <svg class="details__wave details__wave--top" viewBox="0 0 927 110" preserveAspectRatio="none"
+          aria-hidden="true">
+          <path d="
+                M0 0
+                H927
+                V52
+                C858 24 790 24 715 52
+                C640 80 568 80 495 52
+                C420 24 345 24 270 52
+                C190 82 100 82 0 52
+                Z
+            " />
+        </svg>
+
+        <!-- Волна снизу -->
+        <svg class="details__wave details__wave--bottom" viewBox="0 0 927 110" preserveAspectRatio="none"
+          aria-hidden="true">
+          <path d="
+                M0 58
+                C75 30 145 30 225 58
+                C305 86 380 86 463 58
+                C545 30 620 30 700 58
+                C780 86 850 86 927 58
+                V110
+                H0
+                Z
+            " />
+        </svg>
+
+        <!-- Большой прозрачный цветок -->
+        <img class="details__flower" src="images/location-flower-bg.png" alt="">
+
+        <div class="details__content">
+
+          <p class="details__text details__text--panel">
+            Пожалуйста, не дарите нам
+            цветы, так как мы не успеем
+            насладиться их красотой.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- КОНЕЦ БЛОКА 6 -->
+
+    <!-- ===================================
+     БЛОК 7. АНКЕТА ГОСТЯ
+=================================== -->
+
+    <section class="rsvp">
+
+      <h2 class="rsvp__title" data-reveal>
+        АНКЕТА ГОСТЯ
+      </h2>
+
+      <p class="rsvp__intro" data-reveal>
+        Поскольку в анкете есть вопросы
+        о напитках, просим каждого гостя
+        заполнить её отдельно.
+      </p>
+
+      <!-- Жёлтое сердечко -->
+
+      <svg class="rsvp__heart" viewBox="0 0 100 70" aria-hidden="true">
+
+        <path d="M50 65
+                 C30 50 15 30 23 16
+                 C30 3 44 8 50 20
+                 C56 8 70 3 77 16
+                 C85 30 70 50 50 65Z" fill="#f8c230" />
+
+        <path d="M10 20L3 16
+                 M10 34L2 37
+                 M15 47L8 53
+                 M90 20L97 16
+                 M90 34L98 37
+                 M85 47L92 53" stroke="#f8c230" stroke-width="4" stroke-linecap="round" fill="none" />
+
+      </svg>
+
+
+      <!-- АНКЕТА -->
+
+      <form class="rsvp__form" id="rsvp-form">
+
+        <!-- Имя и фамилия -->
+
+        <div class="rsvp__group" data-reveal>
+
+          <label class="rsvp__question" for="rsvp-name">
+            Ваше имя и фамилия
+          </label>
+
+          <input class="rsvp__input" id="rsvp-name" name="name" type="text" placeholder="Имя и фамилия"
+            autocomplete="name" maxlength="120" required>
+
+        </div>
+
+
+        <!-- Присутствие -->
+
+        <fieldset class="rsvp__group" data-reveal>
+
+          <legend class="rsvp__question">
+            Сможете ли вы присутствовать
+            на нашей свадьбе?
+          </legend>
+
+          <label class="rsvp__option">
+
+            <input type="radio" name="attendance" value="Да, с удовольствием!" required>
+
+            <span class="rsvp__check"></span>
+
+            <span>Да, с удовольствием!</span>
+
+          </label>
+
+          <label class="rsvp__option">
+
+            <input type="radio" name="attendance" value="К сожалению, не смогу">
+
+            <span class="rsvp__check"></span>
+
+            <span>К сожалению, не смогу</span>
+
+          </label>
+
+        </fieldset>
+
+
+        <!-- Предпочтения в напитках -->
+
+        <fieldset class="rsvp__group" id="rsvp-drinks" data-reveal>
+
+          <legend class="rsvp__question">
+            Какие напитки вы предпочитаете?
+          </legend>
+          <label class="rsvp__option">
+            <input type="checkbox" name="drinks" value="Красное вино">
+            <span class="rsvp__check"></span>
+            <span>Красное вино</span>
+          </label>
+
+          <label class="rsvp__option">
+            <input type="checkbox" name="drinks" value="Белое вино">
+            <span class="rsvp__check"></span>
+            <span>Белое вино</span>
+          </label>
+
+          <label class="rsvp__option">
+            <input type="checkbox" name="drinks" value="Игристое вино">
+            <span class="rsvp__check"></span>
+            <span>Игристое вино</span>
+          </label>
+
+          <label class="rsvp__option">
+            <input type="checkbox" name="drinks" value="Водка">
+            <span class="rsvp__check"></span>
+            <span>Водка</span>
+          </label>
+
+          <label class="rsvp__option">
+            <input type="checkbox" name="drinks" value="Виски">
+            <span class="rsvp__check"></span>
+            <span>Виски</span>
+          </label>
+
+          <label class="rsvp__option">
+            <input type="checkbox" name="drinks" value="Коньяк">
+            <span class="rsvp__check"></span>
+            <span>Коньяк</span>
+          </label>
+
+          <label class="rsvp__option">
+            <input type="checkbox" name="drinks" value="Не употребляю алкоголь" id="rsvp-no-alcohol">
+            <span class="rsvp__check"></span>
+            <span>Безалкогольные напитки</span>
+          </label>
+
+        </fieldset>
+
+
+        <!-- Кнопка отправки -->
+
+        <button class="rsvp__submit" type="submit" data-reveal>
+
+          <span>ОТПРАВИТЬ</span>
+
+          <span aria-hidden="true">♡</span>
+
+        </button>
+
+        <!-- Сообщение об ошибке -->
+
+        <p class="rsvp__error" id="rsvp-error" role="alert" hidden></p>
+
+      </form>
+
+
+      <!-- ===================================
+         ОКОШКО ПОСЛЕ ОТПРАВКИ
+    =================================== -->
+
+      <dialog class="rsvp-modal" id="rsvp-modal" aria-labelledby="rsvp-modal-title">
+
+        <div class="rsvp-modal__card">
+
+          <!-- Разлетающиеся сердечки -->
+
+          <div class="rsvp-modal__confetti" aria-hidden="true"></div>
+
+
+          <!-- Анимированный конверт -->
+
+          <div class="rsvp-envelope" aria-hidden="true">
+
+            <div class="rsvp-envelope__back"></div>
+
+            <div class="rsvp-envelope__flap"></div>
+
+            <div class="rsvp-envelope__letter">
+
+              <svg viewBox="0 0 100 100">
+
+                <path d="M50 96
+                                 C40 86 0 55 0 31
+                                 C0 5 30 -6 50 18
+                                 C70 -6 100 5 100 31
+                                 C100 55 60 86 50 96Z" fill="#f8c230" />
+
+              </svg>
+
+            </div>
+
+            <div class="rsvp-envelope__front"></div>
+
+            <div class="rsvp-envelope__seal">♥</div>
+
+          </div>
+
+
+          <h2 class="rsvp-modal__title" id="rsvp-modal-title">
+            СПАСИБО!
+          </h2>
+
+          <p class="rsvp-modal__text" id="rsvp-modal-text">
+
+            Твой ответ уже летит к нам!
+            С нетерпением ждём нашей встречи
+            и очень рады, что разделим
+            этот день вместе!
+
+          </p>
+
+          <button class="rsvp-modal__close" type="button">
+            ОБНИМАЕМ!
+          </button>
+
+        </div>
+
+      </dialog>
+
+    </section>
+
+    <!-- КОНЕЦ БЛОКА 7 -->
+
+    <!-- ===================================
+     БЛОК 8. КОНТАКТЫ
+=================================== -->
+
+    <section class="contacts">
+
+      <div class="contacts__panel">
+
+        <!-- Верхняя волна -->
+
+        <svg class="contacts__wave contacts__wave--top" viewBox="0 0 927 110" preserveAspectRatio="none"
+          aria-hidden="true">
+
+          <path d="
+                M0 0
+                H927
+                V52
+                C858 24 790 24 715 52
+                C640 80 568 80 495 52
+                C420 24 345 24 270 52
+                C190 82 100 82 0 52
+                Z
+            " />
+
+        </svg>
+
+
+        <!-- Нижняя волна -->
+
+        <svg class="contacts__wave contacts__wave--bottom" viewBox="0 0 927 110" preserveAspectRatio="none"
+          aria-hidden="true">
+
+          <path d="
+                M0 58
+                C75 30 145 30 225 58
+                C305 86 380 86 463 58
+                C545 30 620 30 700 58
+                C780 86 850 86 927 58
+                V110
+                H0
+                Z
+            " />
+
+        </svg>
+
+
+        <!-- Содержимое блока -->
+
+        <div class="contacts__content">
+
+          <h2 class="contacts__title" data-reveal>
+            КОНТАКТЫ
+          </h2>
+
+          <p class="contacts__text" data-reveal>
+            Если у вас возникнут вопросы,
+            пожалуйста, обращайтесь к
+            нашему организатору Кристине —
+            она с радостью вам поможет!
+          </p>
+
+          <a class="contacts__phone" href="tel:+79029608215" data-reveal>
+
+            8 (902) 960-82-15
+
+          </a>
+
+          <a class="contacts__button" href="tel:+79029608215" data-reveal>
+
+            ПОЗВОНИТЬ
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- КОНЕЦ БЛОКА 8 -->
+
+    <!-- ===================================
+     БЛОК 9. ЛЮБОВЬ ПО РЕЦЕПТУ
+=================================== -->
+
+    <section class="recipe" id="recipe">
+
+      <h2 class="recipe__title" data-reveal>
+        ЛЮБОВЬ<br>
+        <span>ПО РЕЦЕПТУ!</span>
+      </h2>
+
+      <p class="recipe__intro" data-reveal>
+        Кажется, чего-то не хватает...<br>
+        Поможешь нам смешать счастье?
+      </p>
+
+
+      <!-- Игровая композиция -->
+
+      <div class="recipe__stage">
+
+        <!-- Основной бокал -->
+
+        <div class="recipe__glass recipe__glass--first">
+
+          <img class="recipe__glass-empty" src="images/cocktail-empty.png" alt="Свадебный бокал">
+
+          <img class="recipe__glass-fill" src="images/cocktail-full.png" alt="">
+
+        </div>
+
+
+        <!-- Второй бокал для финальной анимации -->
+
+        <div class="recipe__glass recipe__glass--second">
+
+          <img src="images/cocktail-full.png" alt="">
+
+        </div>
+
+
+        <!-- Розовое сердце -->
+
+        <button type="button" class="recipe__ingredient recipe__ingredient--heart" aria-label="Добавить розовое сердце">
+
+          <img src="images/cocktail-heart.png" alt="">
+
+          <span class="recipe__tap">ТЫК!</span>
+
+        </button>
+
+
+        <!-- Вишенки -->
+
+        <button type="button" class="recipe__ingredient recipe__ingredient--cherries" aria-label="Добавить вишни">
+
+          <img src="images/cocktail-cherries.png" alt="">
+
+          <span class="recipe__tap">ТЫК!</span>
+
+        </button>
+
+
+        <!-- Клубника -->
+
+        <button type="button" class="recipe__ingredient recipe__ingredient--strawberry" aria-label="Добавить клубнику">
+
+          <img src="images/cocktail-strawberry.png" alt="">
+
+          <span class="recipe__tap">ТЫК!</span>
+
+        </button>
+
+
+        <!-- Золотое сердце -->
+
+        <button type="button" class="recipe__ingredient recipe__ingredient--gold" aria-label="Добавить золотое сердце">
+
+          <img src="images/cocktail-gold.png" alt="">
+
+          <span class="recipe__tap">ТЫК!</span>
+
+        </button>
+
+
+        <!-- Кубик льда -->
+
+        <button type="button" class="recipe__ingredient recipe__ingredient--ice" aria-label="Добавить лёд">
+
+          <img src="images/cocktail-ice.png" alt="">
+
+          <span class="recipe__tap">И ЕЩЁ!</span>
+
+        </button>
+
+
+        <!-- Лёгкие декоративные штрихи -->
+
+        <svg class="recipe__rays" viewBox="0 0 100 70" aria-hidden="true">
+
+          <path d="M27 38L12 25
+                   M48 25L46 7
+                   M69 34L84 20" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+
+        </svg>
+
+
+        <!-- Декоративные стрелочки -->
+
+        <svg class="recipe__arrow recipe__arrow--left" viewBox="0 0 100 80" aria-hidden="true">
+
+          <path d="M9 9 Q75 5 74 59
+                   M58 45 L74 59 L87 42" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+
+        </svg>
+
+        <svg class="recipe__arrow recipe__arrow--right" viewBox="0 0 100 80" aria-hidden="true">
+
+          <path d="M91 9 Q25 5 26 59
+                   M13 42 L26 59 L42 45" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+
+        </svg>
+
+
+        <!-- Искры при столкновении бокалов -->
+
+        <div class="recipe__sparkles" aria-hidden="true">
+
+          <span>✦</span>
+          <span>✧</span>
+          <span>✦</span>
+
+        </div>
+
+
+        <!-- Разлетающиеся сердечки -->
+
+        <div class="recipe__confetti" aria-hidden="true"></div>
+
+      </div>
+
+
+      <!-- Индикатор выполнения -->
+
+      <div class="recipe__progress">
+
+        <span class="recipe__dot"></span>
+        <span class="recipe__dot"></span>
+        <span class="recipe__dot"></span>
+        <span class="recipe__dot"></span>
+        <span class="recipe__dot"></span>
+
+      </div>
+
+      <div class="recipe__status" aria-live="polite">
+        Нажимай на ингредиенты
+      </div>
+
+
+      <!-- Финальное послание -->
+
+      <div class="recipe__result" hidden>
+
+        <h3 class="recipe__result-title">
+          ЗА ЛЮБОВЬ!
+        </h3>
+
+        <p class="recipe__result-text">
+          Идеальный коктейль готов!<br>
+          Осталось добавить самого важного
+          человека — тебя!
+        </p>
+
+        <p class="recipe__date">
+          Повторим 25 мая?
+        </p>
+
+        <button class="recipe__reset" type="button">
+          СМЕШАТЬ ЕЩЁ РАЗ
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- КОНЕЦ БЛОКА 9 -->
+
+    <!-- БЛОК 10. ЗАВЕРШЕНИЕ -->
+
+    <section class="finale">
+
+      <h2 class="finale__title">
+        С ЛЮБОВЬЮ,<br>
+        ИЛЬЯ И ЕКАТЕРИНА
+      </h2>
+
+      <div class="finale__countdown" id="wedding-countdown">
+
+        <div class="finale__time">
+          <span class="finale__number" id="countdown-days">00</span>
+          <span class="finale__label" id="countdown-days-label">дней</span>
+        </div>
+
+        <div class="finale__time">
+          <span class="finale__number" id="countdown-hours">00</span>
+          <span class="finale__label" id="countdown-hours-label">часов</span>
+        </div>
+
+        <div class="finale__time">
+          <span class="finale__number" id="countdown-minutes">00</span>
+          <span class="finale__label" id="countdown-minutes-label">минут</span>
+        </div>
+
+        <div class="finale__time">
+          <span class="finale__number" id="countdown-seconds">00</span>
+          <span class="finale__label" id="countdown-seconds-label">секунд</span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- КОНЕЦ БЛОКА 10 -->
+  </main>
+
+</body>
+
+</html>
